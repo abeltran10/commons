@@ -7,22 +7,24 @@ import javax.persistence.EntityManager;
 import javax.persistence.PersistenceContext;
 
 @Repository
-public class BaseRepo<T> {
+public class BaseRepo {
 
     @PersistenceContext
-    private EntityManager entityManager;
+    protected EntityManager entityManager;
 
     @Transactional
-    public T insert(T entity) {
+    public <T> T insert(T entity) {
         entityManager.persist(entity);
         return entity;
     }
 
-    public T update(T entity) {
+    @Transactional
+    public <T> T update(T entity) {
         return entityManager.merge(entity);
     }
 
-    public void delete(T entity) {
+    @Transactional
+    public <T> void delete(T entity) {
         entityManager.remove(entity);
     }
 
