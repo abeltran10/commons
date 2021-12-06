@@ -29,11 +29,9 @@ public class Model extends HashMap<String, Object>{
         try {
             for (Field field : m.getClass().getDeclaredFields()) {
                 String getMethodName = "get" + field.getName();
-                System.out.println(field.getName());
-                for (Method method : m.getClass().getDeclaredMethods()) {
-                    System.out.println(method.getName());
-                    if (getMethodName.equalsIgnoreCase(method.getName())) {
 
+                for (Method method : m.getClass().getDeclaredMethods()) {
+                    if (getMethodName.equalsIgnoreCase(method.getName())) {
                         super.put(field.getName(), method.invoke(m, null));
                         break;
                     }
