@@ -11,17 +11,13 @@ public class Converter {
 
         for(Object l : list) {
             T o = null;
+
             try {
                 o = (T) object.getConstructor(list.get(0).getClass()).newInstance(l);
-            } catch (InstantiationException e) {
-                e.printStackTrace();
-            } catch (IllegalAccessException e) {
-                e.printStackTrace();
-            } catch (InvocationTargetException e) {
-                e.printStackTrace();
-            } catch (NoSuchMethodException e) {
+            } catch (NoSuchMethodException | InvocationTargetException | IllegalAccessException | InstantiationException e) {
                 e.printStackTrace();
             }
+
             convert.add(o);
         }
 
