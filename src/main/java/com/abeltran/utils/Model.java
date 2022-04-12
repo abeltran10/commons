@@ -10,7 +10,7 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
 
-public class Model extends HashMap<String, Object>{
+public class Model extends HashMap<String, Object> {
 
     private static Logger log = LoggerFactory.getLogger(Model.class);
 
