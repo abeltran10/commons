@@ -1,19 +1,20 @@
 package com.abeltran.utils;
 
-import javax.persistence.AttributeConverter;
-import javax.persistence.Converter;
+
+import jakarta.persistence.AttributeConverter;
+import jakarta.persistence.Converter;
 
 @Converter
 public class BooleanToSiNoConverter implements AttributeConverter<Boolean, String> {
 
-
     @Override
     public String convertToDatabaseColumn(Boolean aBoolean) {
-        return aBoolean ? "Si" : "No";
+        return aBoolean != null && aBoolean  ? "S" : "N";
     }
 
     @Override
     public Boolean convertToEntityAttribute(String s) {
-        return s.equalsIgnoreCase("Si") ? true : false;
+        return "S".equalsIgnoreCase(s);
     }
+
 }
