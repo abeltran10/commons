@@ -57,7 +57,7 @@
       <optional>true</optional>
     </dependency>
 
-    <!-- Spring Boot (ConfigurationProperties y autoconfiguración) -->
+    <!-- Spring Boot (ConfigurationProperties) -->
     <dependency>
       <groupId>org.springframework.boot</groupId>
       <artifactId>spring-boot</artifactId>
