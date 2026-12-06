@@ -69,7 +69,7 @@ public class JWTAuthenticationFilter extends UsernamePasswordAuthenticationFilte
                                             Authentication auth) throws JWTCreationException, IOException {
         ObjectMapper objectMapper = new ObjectMapper();
 
-        Map<String, Object> claimsPayload = buildSubjectPayload(auth);
+        Map<String, String> claimsPayload = buildSubjectPayload(auth);
         String subjectJson = objectMapper.writeValueAsString(claimsPayload);
 
         long now = System.currentTimeMillis();
@@ -84,8 +84,8 @@ public class JWTAuthenticationFilter extends UsernamePasswordAuthenticationFilte
         response.getWriter().flush();
     }
 
-    private Map<String, Object> buildSubjectPayload(Authentication auth) {
-        Map<String, Object> payload = new LinkedHashMap<>();
+    private Map<String, String> buildSubjectPayload(Authentication auth) {
+        Map<String, String> payload = new LinkedHashMap<>();
         Object principal = auth.getPrincipal();
 
         List<String> roles = auth.getAuthorities().stream()
@@ -98,8 +98,10 @@ public class JWTAuthenticationFilter extends UsernamePasswordAuthenticationFilte
             payload.put("username", auth.getName());
         }
 
-        if (!roles.isEmpty())
+        if (!roles.isEmpty()) {
             payload.put("rol", roles.get(0));
+        }
+
         return payload;
     }
 }
