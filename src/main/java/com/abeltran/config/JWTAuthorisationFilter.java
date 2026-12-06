@@ -81,7 +81,7 @@ public class JWTAuthorisationFilter extends BasicAuthenticationFilter {
                     throw new JWTVerificationException("El token no contiene el claim 'username'");
                 }
 
-                List<GrantedAuthority> authorities = extractAuthorities(claims.get("roles"));
+                List<GrantedAuthority> authorities = extractAuthorities(claims.get("rol"));
                 String username = usernameObj.toString();
 
                 UserDetails principal = User.withUsername(username)
