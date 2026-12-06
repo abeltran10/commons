@@ -5,13 +5,18 @@
 
   <groupId>com.abeltran</groupId>
   <artifactId>commons</artifactId>
-  <version>3.1-SNAPSHOT</version>
+  <version>3.8-SNAPSHOT</version>
 
   <properties>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <maven.compiler.release>17</maven.compiler.release>
+    <spring.boot.version>3.4.3</spring.boot.version>
     <spring.security.version>6.4.4</spring.security.version>
     <spring.data.jpa.version>3.4.4</spring.data.jpa.version>
+    <jakarta.persistence.version>3.2.0</jakarta.persistence.version>
+    <jackson.version>2.18.9</jackson.version>
+    <jwt.version>4.6.0</jwt.version>
+    <okhttp.version>4.12.0</okhttp.version>
     <junit.jupiter.version>5.12.2</junit.jupiter.version>
   </properties>
 
@@ -24,10 +29,83 @@
   </distributionManagement>
 
   <dependencies>
+    <!-- Spring Context (@Value, @Repository) -->
+    <dependency>
+      <groupId>org.springframework</groupId>
+      <artifactId>spring-context</artifactId>
+      <version>6.2.4</version>
+      <optional>true</optional>
+    </dependency>
+
+    <!-- Spring Security -->
     <dependency>
       <groupId>org.springframework.security</groupId>
       <artifactId>spring-security-core</artifactId>
       <version>${spring.security.version}</version>
+      <optional>true</optional>
+    </dependency>
+    <dependency>
+      <groupId>org.springframework.security</groupId>
+      <artifactId>spring-security-web</artifactId>
+      <version>${spring.security.version}</version>
+      <optional>true</optional>
+    </dependency>
+    <dependency>
+      <groupId>org.springframework.security</groupId>
+      <artifactId>spring-security-config</artifactId>
+      <version>${spring.security.version}</version>
+      <optional>true</optional>
+    </dependency>
+
+    <!-- Spring Boot (ConfigurationProperties y autoconfiguración) -->
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot</artifactId>
+      <version>${spring.boot.version}</version>
+      <optional>true</optional>
+    </dependency>
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-autoconfigure</artifactId>
+      <version>${spring.boot.version}</version>
+      <optional>true</optional>
+    </dependency>
+
+    <!-- Servlet API (jakarta.*) -->
+    <dependency>
+      <groupId>jakarta.servlet</groupId>
+      <artifactId>jakarta.servlet-api</artifactId>
+      <version>6.1.0</version>
+      <scope>provided</scope>
+    </dependency>
+
+    <!-- JWT (Auth0) -->
+    <dependency>
+      <groupId>com.auth0</groupId>
+      <artifactId>java-jwt</artifactId>
+      <version>${jwt.version}</version>
+    </dependency>
+
+    <!-- HTTP Client (OkHttp para reCAPTCHA) -->
+    <dependency>
+      <groupId>com.squareup.okhttp3</groupId>
+      <artifactId>okhttp</artifactId>
+      <version>${okhttp.version}</version>
+    </dependency>
+
+    <!-- JSON (Jackson) -->
+    <dependency>
+      <groupId>com.fasterxml.jackson.core</groupId>
+      <artifactId>jackson-databind</artifactId>
+      <version>${jackson.version}</version>
+      <optional>true</optional>
+    </dependency>
+
+    <!-- Jakarta Persistence y Spring Data JPA -->
+    <dependency>
+      <groupId>jakarta.persistence</groupId>
+      <artifactId>jakarta.persistence-api</artifactId>
+      <version>${jakarta.persistence.version}</version>
       <optional>true</optional>
     </dependency>
     <dependency>
@@ -36,6 +114,8 @@
       <version>${spring.data.jpa.version}</version>
       <optional>true</optional>
     </dependency>
+
+    <!-- Tests -->
     <dependency>
       <groupId>org.junit.jupiter</groupId>
       <artifactId>junit-jupiter</artifactId>
