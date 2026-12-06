@@ -22,6 +22,7 @@ import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.web.authentication.www.BasicAuthenticationFilter;
 
 import java.io.IOException;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
@@ -97,15 +98,7 @@ public class JWTAuthorisationFilter extends BasicAuthenticationFilter {
         return null;
     }
 
-    @SuppressWarnings("unchecked")
     private List<GrantedAuthority> extractAuthorities(Object rolesObj) {
-        if (!(rolesObj instanceof List<?> rolesList)) {
-            return Collections.emptyList();
-        }
-        return rolesList.stream()
-                .map(Object::toString)
-                .map(SimpleGrantedAuthority::new)
-                .map(GrantedAuthority.class::cast)
-                .toList();
+        return List.of((GrantedAuthority) rolesObj::toString);
     }
 }
