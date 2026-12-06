@@ -97,7 +97,9 @@ public class JWTAuthenticationFilter extends UsernamePasswordAuthenticationFilte
         } else {
             payload.put("username", auth.getName());
         }
-        payload.put("rol", roles);
+
+        if (!roles.isEmpty())
+            payload.put("rol", roles.get(0));
         return payload;
     }
 }
