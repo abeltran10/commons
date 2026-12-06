@@ -74,16 +74,15 @@ public class JWTAuthorisationFilter extends BasicAuthenticationFilter {
             String usuarioString = verifier.verify(token).getSubject();
 
             try {
-                Map<String, Object> claims = objectMapper.readValue(
+                Map<String, String> claims = objectMapper.readValue(
                         usuarioString, new TypeReference<>(){});
 
-                Object usernameObj = claims.get("username");
-                if (usernameObj == null) {
+                String username = claims.get("username");
+                if (username == null) {
                     throw new JWTVerificationException("El token no contiene el claim 'username'");
                 }
 
-                List<GrantedAuthority> authorities = extractAuthorities(claims.get("rol"));
-                String username = usernameObj.toString();
+                List<GrantedAuthority> authorities = List.of((GrantedAuthority) claims.get("rol")::toString);
 
                 UserDetails principal = User.withUsername(username)
                         .password("")
@@ -96,9 +95,5 @@ public class JWTAuthorisationFilter extends BasicAuthenticationFilter {
             }
         }
         return null;
-    }
-
-    private List<GrantedAuthority> extractAuthorities(Object rolesObj) {
-        return List.of((GrantedAuthority) rolesObj::toString);
     }
 }
