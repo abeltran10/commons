@@ -1,2 +1,3 @@
 com.abeltran.config.CaptchaAutoConfiguration
 com.abeltran.config.WebConfiguration
+com.abeltran.config.ExceptionHandlingAutoConfiguration
