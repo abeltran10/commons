@@ -10,7 +10,7 @@
   <properties>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <maven.compiler.release>17</maven.compiler.release>
-    <spring.boot.version>3.4.3</spring.boot.version>
+    <spring.boot.version>3.5.9</spring.boot.version>
     <spring.security.version>6.4.4</spring.security.version>
     <spring.data.jpa.version>3.4.4</spring.data.jpa.version>
     <jakarta.persistence.version>3.2.0</jakarta.persistence.version>
@@ -33,7 +33,7 @@
     <dependency>
       <groupId>org.springframework</groupId>
       <artifactId>spring-context</artifactId>
-      <version>6.2.4</version>
+      <version>6.2.10</version>
       <optional>true</optional>
     </dependency>
 
