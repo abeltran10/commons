@@ -18,10 +18,7 @@ import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
 import java.io.IOException;
-import java.util.Date;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 import static com.abeltran.utils.Constants.*;
 
@@ -85,12 +82,11 @@ public class JWTAuthenticationFilter extends UsernamePasswordAuthenticationFilte
     }
 
     private Map<String, String> buildSubjectPayload(Authentication auth) {
-        Map<String, String> payload = new LinkedHashMap<>();
+        Map<String, String> payload = new HashMap<>();
         Object principal = auth.getPrincipal();
 
-        List<String> roles = auth.getAuthorities().stream()
-                .map(GrantedAuthority::getAuthority)
-                .toList();
+        Optional<String> rol = auth.getAuthorities().stream()
+                .map(GrantedAuthority::getAuthority).findAny();
 
         if (principal instanceof UserDetails userDetails) {
             payload.put("username", userDetails.getUsername());
@@ -98,9 +94,7 @@ public class JWTAuthenticationFilter extends UsernamePasswordAuthenticationFilte
             payload.put("username", auth.getName());
         }
 
-        if (!roles.isEmpty()) {
-            payload.put("rol", roles.get(0));
-        }
+        rol.ifPresent(r -> payload.put("rol", r));
 
         return payload;
     }
