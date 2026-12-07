@@ -10,7 +10,7 @@ import org.springframework.security.core.userdetails.UserDetails;
 @Service
 public class BaseServiceImpl {
 
-    public String getCurrentUsername() {
+    protected String getCurrentUsername() {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         if (authentication == null) {
             return null;
