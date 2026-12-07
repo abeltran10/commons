@@ -85,8 +85,8 @@ public class JWTAuthenticationFilter extends UsernamePasswordAuthenticationFilte
         Map<String, String> payload = new HashMap<>();
         Object principal = auth.getPrincipal();
 
-        String rol = auth.getAuthorities().stream()
-                .map(GrantedAuthority::getAuthority).toList().get(0);
+        Optional<String> rol = auth.getAuthorities().stream()
+                .map(GrantedAuthority::getAuthority).findAny();
 
         if (principal instanceof UserDetails userDetails) {
             payload.put("username", userDetails.getUsername());
@@ -94,8 +94,7 @@ public class JWTAuthenticationFilter extends UsernamePasswordAuthenticationFilte
             payload.put("username", auth.getName());
         }
 
-        payload.put("rol", rol);
-
+        rol.ifPresent(r -> payload.put("rol", r));
 
         return payload;
     }
